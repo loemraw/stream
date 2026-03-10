@@ -1,0 +1,26 @@
+# Stream configuration
+#
+# Place this file at ~/.config/stream/config.toml
+# or set STREAM_CONFIG_PATH to a custom location.
+
+# Where streams are created
+streams_dir = "~/streams"
+
+# Path to your mkosi-kernel configuration repository
+mkosi_kernel_dir = "~/mkosi-kernel"
+
+# Optional: symlink the hooks directory from the stream repo
+# ln -s ~/stream/hooks ~/.config/stream/hooks
+hooks_dir = "~/.config/stream/hooks"
+
+# Source aliases: name = "path/to/git/repo"
+# The name becomes the worktree directory name and the mkosi BuildSources mount name.
+# These are optional shortcuts — you can always pass explicit paths on the CLI:
+#   stream new myfix --source kernel=~/linux@v6.13
+[sources]
+kernel = "~/linux"
+fstests = "~/fstests"
+btrfs-progs = "~/btrfs-progs"
+# Add your own:
+# xfsprogs = "~/xfsprogs"
+# e2fsprogs = "~/e2fsprogs"

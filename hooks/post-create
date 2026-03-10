@@ -1,0 +1,42 @@
+#!/bin/bash
+# post-create hook for stream.
+#
+# Called after a stream is created or regenerated (stream new, stream regen).
+# Generates per-stream config files that global shell functions can use.
+#
+# Arguments:
+#   $1         - stream directory (absolute path)
+#   $2         - stream name
+#   $3, $4 ... - source names present in the stream
+#
+# Setup:
+#   ln -s ~/stream/hooks ~/.config/stream/hooks
+#   # Add to config.toml: hooks_dir = "~/.config/stream/hooks"
+
+set -e
+
+STREAM_DIR="$1"
+STREAM_NAME="$2"
+shift 2
+SOURCES=("$@")
+
+echo "Running post-create hook for '$STREAM_NAME'"
+
+cat > "$STREAM_DIR/fast-fstests.toml" << EOF
+fstests = "$HOME/fstests/"
+
+[mkosi]
+config = "$HOME/mkosi-kernel/"
+include = "$STREAM_DIR/mkosi.local.conf"
+fstests = "/var/lib/xfstests"
+timeout = 60
+
+[test_selection]
+file_system = "btrfs"
+
+[output]
+results_dir = "$STREAM_DIR/results"
+print_failure_list = true
+print_n_slowest = 10
+EOF
+echo "  Generated: $STREAM_DIR/fast-fstests.toml"
